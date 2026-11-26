@@ -50,7 +50,16 @@ export default async function OmOssPage() {
   try {
     const res = await client.queries.omOss({ relativePath: "index.md" });
     if (res?.data?.omOss) {
-      pageRes = res;
+      pageRes = {
+        ...res,
+        data: {
+          ...res.data,
+          omOss: {
+            ...res.data.omOss,
+            ...localOmOssData,
+          },
+        },
+      };
     }
   } catch (error) {
     console.error("TinaCMS OmOss fetch failed (using local fallback data):", error);
