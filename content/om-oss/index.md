@@ -42,13 +42,29 @@ blocks:
       - name: 'Christer Alfheim'
         role: 'Hovedtrener BJJ'
         image: /IMG_5297-Forbedret-NR-1.JPG
-        bio: 'Som hovedtrener for Eidsvoll Kampsportklubb har Christer et brennende engasjement for å utvikle utøvere i alle aldre. Han er opptatt av å skape et treningsmiljø der teknisk presisjon, idrettsglede og trygghet står i fokus. Med solid erfaring sørger Christer for at alle på matta føler seg sett og ivaretatt, og han tilpasser treningen slik at både nybegynnere og erfarne kampsportutøvere får utfordret seg på riktig nivå i trygge rammer.'
+        bio: 'Fokus på teknisk presisjon, idrettsglede og trygg utvikling for utøvere på alle nivåer.'
+      - name: 'Kristian Sollie Pedersen'
+        role: 'Instruktør BJJ'
+        image: /Kristian.jpeg
+        bio: 'Styreleder og BJJ-instruktør med fokus på mestring, struktur og et inkluderende miljø på matta.'
       - name: 'Alexandra Husum Strøm'
         role: 'Barnetrener BJJ'
         image: /Litt juks.JPG
-        bio: 'Som barnetrener hos Eidsvoll Kampsportklubb brenner Alexandra for å gi barn og unge en trygg og inspirerende start på matta. Hennes fokus er å kombinere lekende læring med disiplin, slik at treningene er både gøyale og lærerike. Alexandra er opptatt av å skape et inkluderende miljø der barna opplever mestring og idrettsglede, samtidig som de utvikler grunnleggende motoriske ferdigheter. Med stor tålmodighet og omsorg sørger hun for at hvert barn blir sett, støttet og motivert til å bygge selvtillit og gode holdninger i en trygg atmosfære.'
+        bio: 'Kombinerer lek, trygghet og grunnleggende motorikk for å gi barna en god start på matta.'
       - name: 'Pernille Støen'
         role: 'Barnetrener BJJ'
-        bio: 'Som barnetrener i Eidsvoll Kampsportklubb brenner Pernille for å skape treningsglede og samhold fra første stund på matta. Hun kombinerer høyt energinivå og lek med tydelige rammer, slik at barna lærer kampsport i et trygt og forutsigbart miljø. For Pernille er det viktig å bygge et sterkt fundament av balanse, koordinasjon og kroppsbeherskelse hos de yngste utøverne. Med sitt smittende engasjement og varme vesen hjelper hun barna med å tørre å utfordre seg selv, bygge varige vennskap og oppleve gleden av å vokse – både som utøvere og som trygge individer.'
+        bio: 'Skaper treningsglede, balanse og samhold gjennom lek og tydelige rammer for de yngste.'
+      - name: 'Norbert Solberg'
+        role: 'Barnetrener BJJ'
+        bio: 'Engasjert barnetrener som skaper trygghet, mestring og godt humør på matta.'
+      - name: 'Tommy Nepomuceno'
+        role: 'Barnetrener BJJ'
+        bio: 'Tålmodig og motiverende barnetrener med fokus på motorikk, disiplin og idrettsglede.'
+      - name: 'Frank Hofsetter'
+        role: 'Hovedtrener Muay Thai'
+        bio: 'Leder Muay Thai-satsingen med fokus på solid grunnteknikk, kondisjon og et trygt treningsmiljø.'
+      - name: 'Arne Fløgstad'
+        role: 'Barnetrener Muay Thai'
+        bio: 'Gir barn en trygg og leken innføring i Muay Thai med fokus på koordinasjon, teknikk på puter og mestring.'
     _template: trainers
 ---

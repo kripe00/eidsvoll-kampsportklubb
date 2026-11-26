@@ -37,12 +37,27 @@ function TrainerCard({ trainer, index, props }: { trainer: any; index: number; p
     if (trainer.name?.includes("Christer")) {
       displayRole = t.about.christerRole;
       displayBio = t.about.christerBio;
+    } else if (trainer.name?.includes("Kristian")) {
+      displayRole = t.about.kristianRole;
+      displayBio = t.about.kristianBio;
     } else if (trainer.name?.includes("Alexandra")) {
       displayRole = t.about.alexandraRole;
       displayBio = t.about.alexandraBio;
     } else if (trainer.name?.includes("Pernille")) {
       displayRole = t.about.pernilleRole;
       displayBio = t.about.pernilleBio;
+    } else if (trainer.name?.includes("Norbert")) {
+      displayRole = t.about.norbertRole;
+      displayBio = t.about.norbertBio;
+    } else if (trainer.name?.includes("Tommy")) {
+      displayRole = t.about.tommyRole;
+      displayBio = t.about.tommyBio;
+    } else if (trainer.name?.includes("Frank")) {
+      displayRole = t.about.frankRole;
+      displayBio = t.about.frankBio;
+    } else if (trainer.name?.includes("Arne")) {
+      displayRole = t.about.arneRole;
+      displayBio = t.about.arneBio;
     }
   }
 
@@ -107,6 +122,23 @@ export function Trainers(props: TrainersProps) {
   const { locale, t } = useLanguage();
 
   const displayTitle = locale === "no" ? title : t.about.coachesHeading;
+
+  const indexedTrainers = (trainerList ?? []).map((trainer, index) => ({
+    trainer,
+    index,
+  }));
+
+  const bjjTrainers = indexedTrainers.filter(
+    ({ trainer }) => !trainer.role?.toLowerCase().includes("thai")
+  );
+  const muayThaiTrainers = indexedTrainers.filter(({ trainer }) =>
+    trainer.role?.toLowerCase().includes("thai")
+  );
+
+  const disciplineSections = [
+    { heading: t.about.bjjCoachesHeading, items: bjjTrainers },
+    { heading: t.about.muayThaiCoachesHeading, items: muayThaiTrainers },
+  ].filter((section) => section.items.length > 0);
   
   const policeClearanceNote =
     locale === "en"
@@ -133,9 +165,21 @@ export function Trainers(props: TrainersProps) {
           <div className="hidden md:block w-32 h-[1px] bg-primary mb-4" />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-16 sm:gap-y-24 lg:gap-y-32">
-          {trainerList?.map((trainer, i) => (
-            <TrainerCard key={i} trainer={trainer} index={i} props={props} />
+        <div className="space-y-16 sm:space-y-24">
+          {disciplineSections.map((section) => (
+            <div key={section.heading}>
+              <div className="flex items-center gap-4 mb-8 sm:mb-12">
+                <div className="w-10 h-[2px] bg-primary" />
+                <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-foreground uppercase">
+                  {section.heading}
+                </h3>
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-12 sm:gap-y-16 lg:gap-y-20">
+                {section.items.map(({ trainer, index }) => (
+                  <TrainerCard key={index} trainer={trainer} index={index} props={props} />
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </div>

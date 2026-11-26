@@ -193,12 +193,24 @@ export interface Translations {
     checkmatPoint3Title: string;
     checkmatPoint3Desc: string;
     coachesHeading: string;
+    bjjCoachesHeading: string;
+    muayThaiCoachesHeading: string;
     christerRole: string;
     christerBio: string;
+    kristianRole: string;
+    kristianBio: string;
     alexandraRole: string;
     alexandraBio: string;
     pernilleRole: string;
     pernilleBio: string;
+    norbertRole: string;
+    norbertBio: string;
+    tommyRole: string;
+    tommyBio: string;
+    frankRole: string;
+    frankBio: string;
+    arneRole: string;
+    arneBio: string;
   };
   contact: {
     title: string;
