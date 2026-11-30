@@ -283,6 +283,7 @@ var config_default = defineConfig({
         path: "content/hero",
         format: "json",
         ui: {
+          router: () => "/",
           allowedActions: { create: false, delete: false }
         },
         fields: [
@@ -291,6 +292,33 @@ var config_default = defineConfig({
           { type: "string", name: "description", label: "Beskrivelse", ui: { component: "textarea" } },
           { type: "image", name: "backgroundImage", label: "Bakgrunnsbilde" },
           { type: "image", name: "backgroundVideo", label: "Bakgrunnsvideo (Valgfritt)" },
+          {
+            type: "object",
+            list: true,
+            name: "disciplineCards",
+            label: "V\xE5rt tilbud \u2013 Disiplinkort (4 kort p\xE5 forsiden)",
+            ui: {
+              itemProps: (item) => ({ label: item?.title || "Nytt kort" })
+            },
+            fields: [
+              { type: "string", name: "title", label: "Tittel", required: true },
+              { type: "string", name: "meta", label: "Overtekst p\xE5 bilde (f.eks. Barn \xB7 Ungdom \xB7 Voksne)" },
+              { type: "string", name: "subtitle", label: "Undertittel (bl\xE5 tekst)" },
+              { type: "string", name: "description", label: "Beskrivelse", ui: { component: "textarea" } },
+              {
+                type: "image",
+                name: "image",
+                label: "Bilde",
+                required: true,
+                ui: {
+                  uploadDir: () => "images/club"
+                }
+              },
+              { type: "string", name: "guideHref", label: "Lenke til 1. trening (f.eks. /forste-trening#bjj)" },
+              { type: "string", name: "discipline", label: "Forh\xE5ndsvalgt disiplin i pr\xF8veuke-skjema" },
+              { type: "string", name: "category", label: "Forh\xE5ndsvalgt kategori i pr\xF8veuke-skjema" }
+            ]
+          },
           { type: "string", name: "instagramTitle", label: "Instagram Seksjonstittel" },
           { type: "string", name: "instagramUsername", label: "Instagram Brukernavn (f.eks. @eidsvoll_kampsportklubb)" },
           { type: "string", name: "instagramLink", label: "Instagram Profil-lenke" },

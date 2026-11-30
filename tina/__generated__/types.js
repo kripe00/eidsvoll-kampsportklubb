@@ -235,6 +235,17 @@ export const HeroPartsFragmentDoc = gql`
   description
   backgroundImage
   backgroundVideo
+  disciplineCards {
+    __typename
+    title
+    meta
+    subtitle
+    description
+    image
+    guideHref
+    discipline
+    category
+  }
   instagramTitle
   instagramUsername
   instagramLink

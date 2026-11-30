@@ -971,6 +971,18 @@ export type PageConnection = Connection & {
   edges?: Maybe<Array<Maybe<PageConnectionEdges>>>;
 };
 
+export type HeroDisciplineCards = {
+  __typename?: 'HeroDisciplineCards';
+  title: Scalars['String']['output'];
+  meta?: Maybe<Scalars['String']['output']>;
+  subtitle?: Maybe<Scalars['String']['output']>;
+  description?: Maybe<Scalars['String']['output']>;
+  image: Scalars['String']['output'];
+  guideHref?: Maybe<Scalars['String']['output']>;
+  discipline?: Maybe<Scalars['String']['output']>;
+  category?: Maybe<Scalars['String']['output']>;
+};
+
 export type HeroInstagramImages = {
   __typename?: 'HeroInstagramImages';
   image: Scalars['String']['output'];
@@ -985,6 +997,7 @@ export type Hero = Node & Document & {
   description?: Maybe<Scalars['String']['output']>;
   backgroundImage?: Maybe<Scalars['String']['output']>;
   backgroundVideo?: Maybe<Scalars['String']['output']>;
+  disciplineCards?: Maybe<Array<Maybe<HeroDisciplineCards>>>;
   instagramTitle?: Maybe<Scalars['String']['output']>;
   instagramUsername?: Maybe<Scalars['String']['output']>;
   instagramLink?: Maybe<Scalars['String']['output']>;
@@ -992,6 +1005,17 @@ export type Hero = Node & Document & {
   id: Scalars['ID']['output'];
   _sys: SystemInfo;
   _values: Scalars['JSON']['output'];
+};
+
+export type HeroDisciplineCardsFilter = {
+  title?: InputMaybe<StringFilter>;
+  meta?: InputMaybe<StringFilter>;
+  subtitle?: InputMaybe<StringFilter>;
+  description?: InputMaybe<StringFilter>;
+  image?: InputMaybe<ImageFilter>;
+  guideHref?: InputMaybe<StringFilter>;
+  discipline?: InputMaybe<StringFilter>;
+  category?: InputMaybe<StringFilter>;
 };
 
 export type HeroInstagramImagesFilter = {
@@ -1006,6 +1030,7 @@ export type HeroFilter = {
   description?: InputMaybe<StringFilter>;
   backgroundImage?: InputMaybe<ImageFilter>;
   backgroundVideo?: InputMaybe<ImageFilter>;
+  disciplineCards?: InputMaybe<HeroDisciplineCardsFilter>;
   instagramTitle?: InputMaybe<StringFilter>;
   instagramUsername?: InputMaybe<StringFilter>;
   instagramLink?: InputMaybe<StringFilter>;
@@ -2710,6 +2735,17 @@ export type PageMutation = {
   blocks?: InputMaybe<Array<InputMaybe<PageBlocksMutation>>>;
 };
 
+export type HeroDisciplineCardsMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  meta?: InputMaybe<Scalars['String']['input']>;
+  subtitle?: InputMaybe<Scalars['String']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  image?: InputMaybe<Scalars['String']['input']>;
+  guideHref?: InputMaybe<Scalars['String']['input']>;
+  discipline?: InputMaybe<Scalars['String']['input']>;
+  category?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type HeroInstagramImagesMutation = {
   image?: InputMaybe<Scalars['String']['input']>;
   caption?: InputMaybe<Scalars['String']['input']>;
@@ -2722,6 +2758,7 @@ export type HeroMutation = {
   description?: InputMaybe<Scalars['String']['input']>;
   backgroundImage?: InputMaybe<Scalars['String']['input']>;
   backgroundVideo?: InputMaybe<Scalars['String']['input']>;
+  disciplineCards?: InputMaybe<Array<InputMaybe<HeroDisciplineCardsMutation>>>;
   instagramTitle?: InputMaybe<Scalars['String']['input']>;
   instagramUsername?: InputMaybe<Scalars['String']['input']>;
   instagramLink?: InputMaybe<Scalars['String']['input']>;
@@ -3528,6 +3565,17 @@ export type PageFilter = {
   blocks?: PageBlocksFilter | null | undefined;
 };
 
+export type HeroDisciplineCardsFilter = {
+  title?: StringFilter | null | undefined;
+  meta?: StringFilter | null | undefined;
+  subtitle?: StringFilter | null | undefined;
+  description?: StringFilter | null | undefined;
+  image?: ImageFilter | null | undefined;
+  guideHref?: StringFilter | null | undefined;
+  discipline?: StringFilter | null | undefined;
+  category?: StringFilter | null | undefined;
+};
+
 export type HeroInstagramImagesFilter = {
   image?: ImageFilter | null | undefined;
   caption?: StringFilter | null | undefined;
@@ -3540,6 +3588,7 @@ export type HeroFilter = {
   description?: StringFilter | null | undefined;
   backgroundImage?: ImageFilter | null | undefined;
   backgroundVideo?: ImageFilter | null | undefined;
+  disciplineCards?: HeroDisciplineCardsFilter | null | undefined;
   instagramTitle?: StringFilter | null | undefined;
   instagramUsername?: StringFilter | null | undefined;
   instagramLink?: StringFilter | null | undefined;
@@ -4089,7 +4138,7 @@ export type PagePartsFragment = { __typename: 'Page', title: string, description
     | { __typename: 'PageBlocksCheckmat', title: string | null, subtitle: string | null, description: string | null, features: Array<{ __typename: 'PageBlocksCheckmatFeatures', title: string | null, description: string | null, icon: string | null } | null> | null }
    | null> | null };
 
-export type HeroPartsFragment = { __typename: 'Hero', welcomeText: string | null, highlightedText: string | null, description: string | null, backgroundImage: string | null, backgroundVideo: string | null, instagramTitle: string | null, instagramUsername: string | null, instagramLink: string | null, instagramImages: Array<{ __typename: 'HeroInstagramImages', image: string, caption: string | null, postUrl: string | null } | null> | null };
+export type HeroPartsFragment = { __typename: 'Hero', welcomeText: string | null, highlightedText: string | null, description: string | null, backgroundImage: string | null, backgroundVideo: string | null, instagramTitle: string | null, instagramUsername: string | null, instagramLink: string | null, disciplineCards: Array<{ __typename: 'HeroDisciplineCards', title: string, meta: string | null, subtitle: string | null, description: string | null, image: string, guideHref: string | null, discipline: string | null, category: string | null } | null> | null, instagramImages: Array<{ __typename: 'HeroInstagramImages', image: string, caption: string | null, postUrl: string | null } | null> | null };
 
 export type SchedulePartsFragment = { __typename: 'Schedule', days: Array<{ __typename: 'ScheduleDays', day: string, slots: Array<{ __typename: 'ScheduleDaysSlots', time: string, activity: string, group: string, room: string, trainer: string | null } | null> | null } | null> | null };
 
@@ -4234,7 +4283,7 @@ export type HeroQueryVariables = Exact<{
 }>;
 
 
-export type HeroQuery = { hero: { __typename: 'Hero', id: string, welcomeText: string | null, highlightedText: string | null, description: string | null, backgroundImage: string | null, backgroundVideo: string | null, instagramTitle: string | null, instagramUsername: string | null, instagramLink: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, instagramImages: Array<{ __typename: 'HeroInstagramImages', image: string, caption: string | null, postUrl: string | null } | null> | null } };
+export type HeroQuery = { hero: { __typename: 'Hero', id: string, welcomeText: string | null, highlightedText: string | null, description: string | null, backgroundImage: string | null, backgroundVideo: string | null, instagramTitle: string | null, instagramUsername: string | null, instagramLink: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, disciplineCards: Array<{ __typename: 'HeroDisciplineCards', title: string, meta: string | null, subtitle: string | null, description: string | null, image: string, guideHref: string | null, discipline: string | null, category: string | null } | null> | null, instagramImages: Array<{ __typename: 'HeroInstagramImages', image: string, caption: string | null, postUrl: string | null } | null> | null } };
 
 export type HeroConnectionQueryVariables = Exact<{
   before?: string | null | undefined;
@@ -4246,7 +4295,7 @@ export type HeroConnectionQueryVariables = Exact<{
 }>;
 
 
-export type HeroConnectionQuery = { heroConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Hero', id: string, welcomeText: string | null, highlightedText: string | null, description: string | null, backgroundImage: string | null, backgroundVideo: string | null, instagramTitle: string | null, instagramUsername: string | null, instagramLink: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, instagramImages: Array<{ __typename: 'HeroInstagramImages', image: string, caption: string | null, postUrl: string | null } | null> | null } | null } | null> | null } };
+export type HeroConnectionQuery = { heroConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Hero', id: string, welcomeText: string | null, highlightedText: string | null, description: string | null, backgroundImage: string | null, backgroundVideo: string | null, instagramTitle: string | null, instagramUsername: string | null, instagramLink: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, disciplineCards: Array<{ __typename: 'HeroDisciplineCards', title: string, meta: string | null, subtitle: string | null, description: string | null, image: string, guideHref: string | null, discipline: string | null, category: string | null } | null> | null, instagramImages: Array<{ __typename: 'HeroInstagramImages', image: string, caption: string | null, postUrl: string | null } | null> | null } | null } | null> | null } };
 
 export type ScheduleQueryVariables = Exact<{
   relativePath: string;
@@ -4702,6 +4751,17 @@ export const HeroPartsFragmentDoc = gql`
   description
   backgroundImage
   backgroundVideo
+  disciplineCards {
+    __typename
+    title
+    meta
+    subtitle
+    description
+    image
+    guideHref
+    discipline
+    category
+  }
   instagramTitle
   instagramUsername
   instagramLink
