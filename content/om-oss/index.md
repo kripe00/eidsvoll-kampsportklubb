@@ -13,9 +13,9 @@ blocks:
       - year: '2023'
         title: Stiftelsen av Eidsvoll Kampsportklubb (EKK) på Råholt
         location: Råholt
-        description: 'Eidsvoll Kampsportklubb (EKK) ble stiftet på Råholt i 2023 som et ideelt idrettslag tilknyttet Norges Idrettsforbund (NIF) og Norges Kampsportforbund (NKF).'
+        description: Eidsvoll Kampsportklubb (EKK) ble stiftet på Råholt i 2023 som et ideelt idrettslag tilknyttet Norges Idrettsforbund (NIF) og Norges Kampsportforbund (NKF).
         highlight: false
-      - year: 'September 2026'
+      - year: September 2026
         title: EKK samler driften på Dal
         location: Dal
         description: 'Fra september 2026 viderefører og samler Eidsvoll Kampsportklubb (EKK) hele driften, medlemsadministrasjonen og aktiviteten i nye lokaler på Dal.'
@@ -33,38 +33,40 @@ blocks:
     image: /PXL_20260211_163724399.jpg
     video: /VID_20260209_174201.mp4
     _template: about
-  - title: 'Organisasjonsstruktur og medlemsadministrasjon'
-    subtitle: 'Eidsvoll Kampsportklubb (EKK) og Rambukk Sport AS'
+  - title: Organisasjonsstruktur og medlemsadministrasjon
+    subtitle: Eidsvoll Kampsportklubb (EKK) og Rambukk Sport AS
     description: 'For å sikre full åpenhet overfor alle våre utøvere og foresatte, ønsker vi å presisere at Eidsvoll Kampsportklubb (EKK) viderefører kampsportaktiviteten fra Rambukk Sport AS i nye lokaler på Dal. Fra og med september 2026 håndteres alle medlemskap og treningsavgifter direkte av idrettslaget (EKK).'
     _template: orgSeparation
-  - title: 'Våre trenere'
+  - title: Våre trenere
     trainerList:
-      - name: 'Christer Alfheim'
-        role: 'Hovedtrener BJJ · Svart belte'
+      - name: Christer Alfheim
+        role: Hovedtrener BJJ · Svart belte
         image: /IMG_5297-Forbedret-NR-1.JPG
         bio: 'Svart belte i BJJ med over 13 års erfaring – har trent siden han var 13 år og vokst opp sammen med Kristian i klubbmiljøet. Det gir en dyp forståelse for hele reisen fra nybegynner og ungdom til erfaren utøver og trener. Som hovedtrener kombinerer han teknisk presisjon og et solid fundament i både Gi og No-Gi med idrettsglede, strukturert progresjon og en trygg, inkluderende klubbkultur.'
-      - name: 'Kristian Sollie Pedersen'
-        role: 'Instruktør BJJ · Brunt belte'
+      - name: Kristian Sollie Pedersen
+        role: Instruktør BJJ · Brunt belte
         image: /Kristian.jpeg
         bio: 'Styreleder og BJJ-instruktør med brunt belte og over 13 års erfaring på matta. Har trent BJJ siden han var 13 år og vokst opp sammen med Christer i klubben, noe som gir dyp forståelse for hele reisen fra fersk nybegynner til erfaren utøver. Brenner for strukturert progresjon i både Gi og No-Gi, mestring på alle nivåer og et sterkt samhold der alle føler seg velkomne på matta.'
-      - name: 'Alexandra Husum Strøm'
-        role: 'Barnetrener BJJ'
+      - name: Alexandra Husum Strøm
+        role: Barnetrener BJJ
         image: /Litt juks.JPG
         bio: 'Har trent siden hun var liten og vokst opp i klubben. Kombinerer lek, trygghet og grunnleggende motorikk for å gi barna en god start på matta.'
-      - name: 'Pernille Støen'
-        role: 'Barnetrener BJJ'
+      - name: Pernille Støen
+        role: Barnetrener BJJ
+        image: /Snapchat-132342581.jpg
         bio: 'Har trent siden hun var liten og vokst opp i klubben. Skaper treningsglede, balanse og samhold gjennom lek og tydelige rammer for de yngste.'
-      - name: 'Norbert Solberg'
-        role: 'Barnetrener BJJ'
+      - name: Norbert Solberg
+        role: Barnetrener BJJ
         bio: 'Har trent siden han var liten og vokst opp i klubben. Engasjert barnetrener som skaper trygghet, mestring og godt humør på matta.'
-      - name: 'Tommy Nepomuceno'
-        role: 'Barnetrener BJJ'
+      - name: Tommy Nepomuceno
+        role: Barnetrener BJJ
         bio: 'Tålmodig og motiverende barnetrener med fokus på motorikk, disiplin og idrettsglede.'
-      - name: 'Frank Hofsetter'
-        role: 'Hovedtrener Muay Thai'
+      - name: Frank Hofsetter
+        role: Hovedtrener Muay Thai
         bio: '3x svensk mester, nordisk mester og VM-bronsemedaljør i IFMA. Leder Muay Thai-satsingen med fokus på solid grunnteknikk, kondisjon og et trygt treningsmiljø for alle nivåer.'
-      - name: 'Arne Fløgstad'
-        role: 'Barnetrener Muay Thai'
+      - name: Arne Fløgstad
+        role: Barnetrener Muay Thai
         bio: 'Gir barn en trygg og leken innføring i Muay Thai med fokus på koordinasjon, teknikk på puter og mestring.'
     _template: trainers
 ---
+
