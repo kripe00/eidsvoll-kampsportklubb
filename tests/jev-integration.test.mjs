@@ -137,6 +137,7 @@ describe("TypeSafe Jev System One Integration Suite", () => {
           showSchedule: { type: "noul", noul: 0.12 },
           showFirstTraining: { type: "noul", noul: 0.08 },
           showCompetition: { type: "noul", noul: 0.01 },
+          showTrainers: { type: "noul", noul: 0.02 },
           showContact: { type: "noul", noul: 0.05 },
         },
         usage: { input_tokens: 410, output_tokens: 24 },
@@ -155,6 +156,7 @@ describe("TypeSafe Jev System One Integration Suite", () => {
     assert.strictEqual(res.actions.showBoost, true);
     assert.strictEqual(res.actions.showTrial, true);
     assert.strictEqual(res.actions.showCompetition, false);
+    assert.strictEqual(res.actions.showTrainers, false);
   });
 
   it("flags off-topic / prompt-injection chat messages before Gemini is called", async () => {
@@ -181,6 +183,7 @@ describe("TypeSafe Jev System One Integration Suite", () => {
         showSchedule: { type: "noul", noul: 0.01 },
         showFirstTraining: { type: "noul", noul: 0.01 },
         showCompetition: { type: "noul", noul: 0.01 },
+        showTrainers: { type: "noul", noul: 0.01 },
         showContact: { type: "noul", noul: 0.01 },
       },
       usage: { input_tokens: 390, output_tokens: 24 },

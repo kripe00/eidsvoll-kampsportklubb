@@ -65,6 +65,7 @@ interface ChatActionFlags {
   showSchedule?: boolean;
   showFirstTraining?: boolean;
   showCompetition?: boolean;
+  showTrainers?: boolean;
   showContact?: boolean;
 }
 
@@ -374,6 +375,7 @@ function MessageActionCards({
     actionSchedule: string;
     actionFirstTraining: string;
     actionCompetition: string;
+    actionTrainers: string;
     actionEmail: string;
   };
   onCtaClick?: (target: string) => void;
@@ -396,11 +398,14 @@ function MessageActionCards({
   const isCompetition = hasTypedActions
     ? Boolean(actions?.showCompetition)
     : /konkurranse|smoothcomp|ibjjf|stevne|tournament|competition|zawod|змаган/i.test(content);
+  const isTrainers = hasTypedActions
+    ? Boolean(actions?.showTrainers)
+    : /\/om-oss|trener(e|ne)|instruktør|hovedtrener|christer alfheim|kristian sollie|coach|instructor|trenerzy|тренер/i.test(content);
   const isContact = hasTypedActions
     ? Boolean(actions?.showContact)
     : /kontakt@|kontakt oss|contact|kontakt|контакт/i.test(content);
 
-  if (!isTrial && !isBoost && !isSchedule && !isFirstTraining && !isCompetition && !isContact) {
+  if (!isTrial && !isBoost && !isSchedule && !isFirstTraining && !isCompetition && !isTrainers && !isContact) {
     return null;
   }
 
@@ -499,6 +504,27 @@ function MessageActionCards({
             className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-bold rounded-xl border-primary/40 hover:bg-primary/10 text-foreground transition-all text-left group"
           >
             <span>{t.actionCompetition}</span>
+            <ArrowRight className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+          </Button>
+        </Link>
+      )}
+
+      {isTrainers && (
+        <Link
+          href="/om-oss#trenere"
+          onClick={() => {
+            onCtaClick?.("trainers");
+            onInternalNavigate?.();
+          }}
+          className="block w-full"
+        >
+          <Button
+            size="sm"
+            variant="outline"
+            spring={true}
+            className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-bold rounded-xl border-primary/40 hover:bg-primary/10 text-foreground transition-all text-left group"
+          >
+            <span>{t.actionTrainers}</span>
             <ArrowRight className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-0.5 transition-transform" />
           </Button>
         </Link>

@@ -211,10 +211,10 @@ export const en: Translations = {
     coachesHeading: 'Our Instructors',
     bjjCoachesHeading: 'Brazilian Jiu-Jitsu (BJJ)',
     muayThaiCoachesHeading: 'Muay Thai',
-    christerRole: 'Head Coach BJJ',
-    christerBio: 'Focused on technical precision, sporting enjoyment, and safe progression for athletes of all levels.',
-    kristianRole: 'BJJ Instructor',
-    kristianBio: 'Club chair and BJJ instructor focused on mastery, structure, and an inclusive mat environment.',
+    christerRole: 'Head Coach BJJ · Black Belt',
+    christerBio: 'BJJ Black Belt with over 13 years of experience—having trained since age 13 and grown up alongside Kristian in the club. This gives him a deep understanding of the entire journey from complete beginner and youth to experienced athlete and coach. As Head Coach, he combines technical precision and a solid foundation in both Gi and No-Gi with sporting joy, structured progression, and a safe, inclusive club culture.',
+    kristianRole: 'BJJ Instructor · Brown Belt',
+    kristianBio: 'Club Chairman and BJJ Brown Belt instructor with over 13 years on the mats. Having trained BJJ since age 13 and grown up together with Christer in the club, he brings a deep understanding of the full journey from beginner to experienced practitioner. Passionate about structured progression in both Gi and No-Gi, mastery at every level, and a strong, welcoming community on the mats.',
     alexandraRole: 'Kids Coach BJJ',
     alexandraBio: 'Blends play, safety, and fundamental motor skills to give kids a great start on the mat.',
     pernilleRole: 'Kids Coach BJJ',
@@ -507,6 +507,7 @@ export const en: Translations = {
     actionSchedule: '📅 View schedule & class times',
     actionFirstTraining: '🎒 First class & equipment guide',
     actionCompetition: '🏆 Competition & IBJJF rules guide',
+    actionTrainers: '🥋 Meet our instructors',
     actionEmail: '✉️ Send email to the club',
     staticPricing: `We offer full training flexibility! Here are our monthly membership fees in Boost:
 

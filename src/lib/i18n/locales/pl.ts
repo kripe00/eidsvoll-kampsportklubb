@@ -211,10 +211,10 @@ export const pl: Translations = {
     coachesHeading: 'Nasi Trenerzy',
     bjjCoachesHeading: 'Brazylijskie Jiu-Jitsu (BJJ)',
     muayThaiCoachesHeading: 'Muay Thai',
-    christerRole: 'Główny trener BJJ',
-    christerBio: 'Stawia na precyzję techniczną, radość ze sportu i bezpieczny rozwój zawodników na każdym poziomie.',
-    kristianRole: 'Instruktor BJJ',
-    kristianBio: 'Prezes klubu i instruktor BJJ skupiony na rozwoju umiejętności, strukturze i przyjaznej atmosferze na macie.',
+    christerRole: 'Główny trener BJJ · Czarny pas',
+    christerBio: 'Czarny pas BJJ z ponad 13-letnim doświadczeniem – trenuje od 13. roku życia i dorastał razem z Kristianem w klubie. Dzięki temu doskonale rozumie całą drogę od początkującego i juniora po doświadczonego zawodnika i trenera. Jako główny trener łączy precyzję techniczną i solidne podstawy w Gi oraz No-Gi z radością ze sportu, uporządkowanym rozwojem i bezpieczną, otwartą kulturą klubową.',
+    kristianRole: 'Instruktor BJJ · Brązowy pas',
+    kristianBio: 'Prezes klubu i instruktor BJJ z brązowym pasem oraz ponad 13-letnim doświadczeniem na macie. Trenuje BJJ od 13. roku życia i dorastał w klubie wspólnie z Christerem, co daje mu głębokie zrozumienie drogi od pierwszych treningów do zaawansowanego poziomu. Stawia na uporządkowany progres w Gi i No-Gi, rozwój na każdym poziomie oraz silną, przyjazną społeczność na macie.',
     alexandraRole: 'Trenerka BJJ dla dzieci',
     alexandraBio: 'Łączy zabawę, bezpieczeństwo i podstawy motoryki, aby zapewnić dzieciom świetny start na macie.',
     pernilleRole: 'Trenerka BJJ dla dzieci',
@@ -507,6 +507,7 @@ export const pl: Translations = {
     actionSchedule: '📅 Zobacz grafik i godziny zajęć',
     actionFirstTraining: '🎒 Poradnik przed pierwszym treningiem',
     actionCompetition: '🏆 Przewodnik po zawodach i przepisach IBJJF',
+    actionTrainers: '🥋 Poznaj naszych trenerów',
     actionEmail: '✉️ Wyślij e-mail do klubu',
     staticPricing: `U nas trenujesz z pełną elastycznością! Ceny miesięcznych składek w systemie Boost:
 

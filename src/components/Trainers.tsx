@@ -150,7 +150,7 @@ export function Trainers(props: TrainersProps) {
       : "Alle trenere og barneinstruktører har fremvist gyldig politiattest iht. NIFs krav og følger Norges Kampsportforbunds retningslinjer for trygg trening.";
   
   return (
-    <section className="py-16 sm:py-24 md:py-32 bg-background overflow-hidden">
+    <section id="trenere" className="scroll-mt-20 py-16 sm:py-24 md:py-32 bg-background overflow-hidden">
       <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-16 md:mb-20 gap-6 sm:gap-8">
           <div className="max-w-2xl">

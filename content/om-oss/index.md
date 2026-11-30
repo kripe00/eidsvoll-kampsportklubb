@@ -40,13 +40,13 @@ blocks:
   - title: 'Våre trenere'
     trainerList:
       - name: 'Christer Alfheim'
-        role: 'Hovedtrener BJJ'
+        role: 'Hovedtrener BJJ · Svart belte'
         image: /IMG_5297-Forbedret-NR-1.JPG
-        bio: 'Fokus på teknisk presisjon, idrettsglede og trygg utvikling for utøvere på alle nivåer.'
+        bio: 'Svart belte i BJJ med over 13 års erfaring – har trent siden han var 13 år og vokst opp sammen med Kristian i klubbmiljøet. Det gir en dyp forståelse for hele reisen fra nybegynner og ungdom til erfaren utøver og trener. Som hovedtrener kombinerer han teknisk presisjon og et solid fundament i både Gi og No-Gi med idrettsglede, strukturert progresjon og en trygg, inkluderende klubbkultur.'
       - name: 'Kristian Sollie Pedersen'
-        role: 'Instruktør BJJ'
+        role: 'Instruktør BJJ · Brunt belte'
         image: /Kristian.jpeg
-        bio: 'Styreleder og BJJ-instruktør med fokus på mestring, struktur og et inkluderende miljø på matta.'
+        bio: 'Styreleder og BJJ-instruktør med brunt belte og over 13 års erfaring på matta. Har trent BJJ siden han var 13 år og vokst opp sammen med Christer i klubben, noe som gir dyp forståelse for hele reisen fra fersk nybegynner til erfaren utøver. Brenner for strukturert progresjon i både Gi og No-Gi, mestring på alle nivåer og et sterkt samhold der alle føler seg velkomne på matta.'
       - name: 'Alexandra Husum Strøm'
         role: 'Barnetrener BJJ'
         image: /Litt juks.JPG

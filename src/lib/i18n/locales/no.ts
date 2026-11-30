@@ -211,10 +211,10 @@ export const no: Translations = {
     coachesHeading: 'Våre trenere',
     bjjCoachesHeading: 'Brasiliansk Jiu-Jitsu (BJJ)',
     muayThaiCoachesHeading: 'Muay Thai',
-    christerRole: 'Hovedtrener BJJ',
-    christerBio: 'Fokus på teknisk presisjon, idrettsglede og trygg utvikling for utøvere på alle nivåer.',
-    kristianRole: 'Instruktør BJJ',
-    kristianBio: 'Styreleder og BJJ-instruktør med fokus på mestring, struktur og et inkluderende miljø på matta.',
+    christerRole: 'Hovedtrener BJJ · Svart belte',
+    christerBio: 'Svart belte i BJJ med over 13 års erfaring – har trent siden han var 13 år og vokst opp sammen med Kristian i klubbmiljøet. Det gir en dyp forståelse for hele reisen fra nybegynner og ungdom til erfaren utøver og trener. Som hovedtrener kombinerer han teknisk presisjon og et solid fundament i både Gi og No-Gi med idrettsglede, strukturert progresjon og en trygg, inkluderende klubbkultur.',
+    kristianRole: 'Instruktør BJJ · Brunt belte',
+    kristianBio: 'Styreleder og BJJ-instruktør med brunt belte og over 13 års erfaring på matta. Har trent BJJ siden han var 13 år og vokst opp sammen med Christer i klubben, noe som gir dyp forståelse for hele reisen fra fersk nybegynner til erfaren utøver. Brenner for strukturert progresjon i både Gi og No-Gi, mestring på alle nivåer og et sterkt samhold der alle føler seg velkomne på matta.',
     alexandraRole: 'Barnetrener BJJ',
     alexandraBio: 'Kombinerer lek, trygghet og grunnleggende motorikk for å gi barna en god start på matta.',
     pernilleRole: 'Barnetrener BJJ',
@@ -507,6 +507,7 @@ export const no: Translations = {
     actionSchedule: '📅 Se timeplan & treningstider',
     actionFirstTraining: '🎒 Guide til din første trening',
     actionCompetition: '🏆 Se konkurranseguide & IBJJF-regler',
+    actionTrainers: '🥋 Møt trenerne våre',
     actionEmail: '✉️ Send e-post til klubben',
     staticPricing: `Hos oss trener du med full fleksibilitet! Her er våre månedlige treningsavgifter i Boost:
 

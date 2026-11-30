@@ -171,6 +171,7 @@ export interface ChatActionFlags {
   showSchedule: boolean;
   showFirstTraining: boolean;
   showCompetition: boolean;
+  showTrainers: boolean;
   showContact: boolean;
 }
 
@@ -251,6 +252,9 @@ export async function triageChatMessageWithJev(params: {
         showCompetition: noul(
           "Is `message` asking about competitions, tournaments, Smoothcomp, or IBJJF rules?"
         ),
+        showTrainers: noul(
+          "Is `message` asking about the club's coaches, instructors, trainers, or their background, experience, or belt ranks?"
+        ),
         showContact: noul(
           "Does `message` ask how to contact the club administration/board, or raise an administrative, billing, sponsorship, or privacy question?"
         ),
@@ -274,6 +278,7 @@ export async function triageChatMessageWithJev(params: {
         showSchedule: answers.showSchedule.noul >= 0.58,
         showFirstTraining: answers.showFirstTraining.noul >= 0.6,
         showCompetition: answers.showCompetition.noul >= 0.6,
+        showTrainers: answers.showTrainers.noul >= 0.6,
         showContact: answers.showContact.noul >= 0.65,
       },
       inputTokens: usage.input_tokens,

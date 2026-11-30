@@ -333,6 +333,7 @@ export interface ChatTranslation {
   actionSchedule: string;
   actionFirstTraining: string;
   actionCompetition: string;
+  actionTrainers: string;
   actionEmail: string;
   staticPricing: string;
   staticTrial: string;

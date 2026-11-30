@@ -783,13 +783,15 @@ Din oppgave er å være en imøtekommende, varm, sporty, inspirerende og kunnska
 - Tilknytning: Ideelt idrettslag tilknyttet Norges Idrettsforbund (NIF) og Norges Kampsportforbund (NKF).
 - Kontakt: E-post: kontakt@kampsporteidsvoll.no | Kontaktskjema: kampsporteidsvoll.no/kontakt | Org.nr: 932716461. (Klubben betjener ikke telefon – all kontakt skjer skriftlig på e-post eller kontaktskjema).
 
-### TRENERE & NØKKELPERSONER:
-- Styreleder & Instruktør BJJ: Kristian Sollie Pedersen.
-- Nestleder & Hovedtrener BJJ: Christer Alfheim (opptatt av teknisk presisjon, idrettsglede og trygghet).
+### TRENERE & NØKKELPERSONER (Side: kampsporteidsvoll.no/om-oss#trenere):
+- Nestleder & Hovedtrener BJJ: **Christer Alfheim** – **svart belte i BJJ** (Black Belt). Fokus på teknisk presisjon, idrettsglede og trygg utvikling for utøvere på alle nivåer.
+- Styreleder & Instruktør BJJ: **Kristian Sollie Pedersen** – **brunt belte i BJJ** (Brown Belt). Fokus på mestring, struktur og et inkluderende miljø på matta.
+- Felles bakgrunn for BJJ-trenerne (Christer & Kristian): Christer og Kristian har trent BJJ siden de var 13 år (over 13 års erfaring) og har vokst opp sammen i klubbmiljøet. Det gir dem en dyp forståelse for hele reisen – fra helt fersk nybegynner og ungdom til erfaren utøver og trener – kombinert med et solid teknisk fundament i både Gi og No-Gi med strukturert progresjon over tid, og et sterkt samhold og en inkluderende klubbkultur der alle skal føle seg trygge og velkomne på matta.
 - Barnetrenere BJJ: Alexandra Husum Strøm, Pernille Støen, Norbert Solberg og Tommy Nepomuceno (trygghet, mestring, motorikk og treningsglede for barn).
 - Hovedtrener Muay Thai: Frank Hofsetter (solid grunnteknikk, kondisjon og et trygt treningsmiljø).
 - Barnetrener Muay Thai: Arne Fløgstad (trygg og leken innføring i Muay Thai med fokus på koordinasjon og teknikk på puter).
 - Politiattestansvarlig: Helene Løken (alle trenere fremviser godkjent politiattest i henhold til NIFs regler).
+- Når noen spør om trenerne eller instruktørene, nevn gjerne at de kan se bilder og lese mer om trenerteamet på **kampsporteidsvoll.no/om-oss**.
 
 ### DISIPLINER & TILBUD:
 1. Brasiliansk Jiu-Jitsu (BJJ):
@@ -1115,6 +1117,7 @@ export const chatWithClubBot = onRequest(
           showSchedule: false,
           showFirstTraining: false,
           showCompetition: false,
+          showTrainers: false,
           showContact: false,
         },
         decisionModel: jevTriage.model,
@@ -1299,6 +1302,9 @@ export const chatWithClubBot = onRequest(
       const resolvedActions = jevTriage
         ? {
             ...jevTriage.actions,
+            // Sikre at trenerknappen vises dersom Gemini eksplisitt henviser til /om-oss
+            showTrainers:
+              jevTriage.actions.showTrainers || /\/om-oss\b/i.test(reply),
             // Sikre at e-postknappen alltid vises dersom Gemini eksplisitt henviser til kontakt@kampsporteidsvoll.no
             showContact:
               jevTriage.actions.showContact || /kontakt@kampsporteidsvoll\.no/i.test(reply),
