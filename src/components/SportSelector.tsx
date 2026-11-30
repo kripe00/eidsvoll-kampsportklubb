@@ -7,14 +7,33 @@ import { ProveukeModal } from "./ProveukeModal";
 import { OptimizedImage } from "./ui/optimized-image";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { ArrowRight, RotateCcw, ChevronRight } from "lucide-react";
+import { tinaField } from "tinacms/dist/react";
+
+export interface DisciplineCardCmsItem {
+  title?: string | null;
+  meta?: string | null;
+  subtitle?: string | null;
+  description?: string | null;
+  image?: string | null;
+  guideHref?: string | null;
+  discipline?: string | null;
+  category?: string | null;
+  [key: string]: any;
+}
 
 interface SportSelectorProps {
   id?: string;
+  disciplineCards?: (DisciplineCardCmsItem | null)[] | null;
+  tinaParent?: any;
 }
 
 type AgeChoice = "voksen" | "barn_6_9" | "barn_10_13";
 
-export function SportSelector({ id = "finn-kampsport" }: SportSelectorProps) {
+export function SportSelector({
+  id = "finn-kampsport",
+  disciplineCards,
+  tinaParent,
+}: SportSelectorProps) {
   const { t, locale } = useLanguage();
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [selectedAge, setSelectedAge] = useState<AgeChoice | null>(null);
@@ -127,7 +146,7 @@ export function SportSelector({ id = "finn-kampsport" }: SportSelectorProps) {
   const recommendationData = step === 3 ? getRecommendation() : null;
   const cleanAllAccessNote = t.veiviser.allAccessNote.replace(/^💡\s*/, "");
 
-  const disciplinesShowcase = [
+  const defaultDisciplinesShowcase = [
     {
       num: "01",
       title: "Brasiliansk Jiu-Jitsu",
@@ -244,6 +263,46 @@ export function SportSelector({ id = "finn-kampsport" }: SportSelectorProps) {
     },
   ];
 
+  const validCmsCards = (disciplineCards ?? []).filter(
+    (card): card is DisciplineCardCmsItem => Boolean(card)
+  );
+
+  const disciplinesShowcase =
+    validCmsCards.length > 0
+      ? validCmsCards.map((cmsCard, index) => {
+          const fallback = defaultDisciplinesShowcase[index];
+          return {
+            num: String(index + 1).padStart(2, "0"),
+            title:
+              locale === "no"
+                ? cmsCard.title || fallback?.title || ""
+                : fallback?.title || cmsCard.title || "",
+            subtitle:
+              locale === "no"
+                ? cmsCard.subtitle || fallback?.subtitle || ""
+                : fallback?.subtitle || cmsCard.subtitle || "",
+            desc:
+              locale === "no"
+                ? cmsCard.description || fallback?.desc || ""
+                : fallback?.desc || cmsCard.description || "",
+            image: cmsCard.image || fallback?.image || "/header.jpg",
+            discipline: cmsCard.discipline || fallback?.discipline || "BJJ (Brasiliansk Jiu-Jitsu)",
+            category: cmsCard.category || fallback?.category || "Voksen / Ungdom (fra 14 år)",
+            guideHref: cmsCard.guideHref || fallback?.guideHref || "/forste-trening",
+            meta:
+              locale === "no"
+                ? cmsCard.meta || fallback?.meta || ""
+                : fallback?.meta || cmsCard.meta || "",
+            cmsCard,
+            index,
+          };
+        })
+      : defaultDisciplinesShowcase.map((item, index) => ({
+          ...item,
+          cmsCard: undefined as DisciplineCardCmsItem | undefined,
+          index,
+        }));
+
   const ageOptions: { key: AgeChoice; num: string; title: string; desc: string }[] = [
     {
       key: "voksen",
@@ -330,10 +389,16 @@ export function SportSelector({ id = "finn-kampsport" }: SportSelectorProps) {
           {disciplinesShowcase.map((item) => (
             <div
               key={item.num}
+              data-tina-field={
+                tinaParent ? tinaField(tinaParent, `disciplineCards.${item.index}`) : undefined
+              }
               className="group bg-card border border-border/80 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-foreground/30 transition-colors"
             >
               <div>
-                <div className="aspect-[16/10] relative overflow-hidden bg-muted">
+                <div
+                  className="aspect-[16/10] relative overflow-hidden bg-muted"
+                  data-tina-field={item.cmsCard ? tinaField(item.cmsCard, "image") : undefined}
+                >
                   <OptimizedImage
                     src={item.image}
                     alt={item.title}
@@ -344,10 +409,16 @@ export function SportSelector({ id = "finn-kampsport" }: SportSelectorProps) {
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent" />
                   <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-4">
                     <div>
-                      <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-300 block mb-0.5">
+                      <span
+                        className="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-300 block mb-0.5"
+                        data-tina-field={item.cmsCard ? tinaField(item.cmsCard, "meta") : undefined}
+                      >
                         {item.meta}
                       </span>
-                      <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white leading-none">
+                      <h3
+                        className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white leading-none"
+                        data-tina-field={item.cmsCard ? tinaField(item.cmsCard, "title") : undefined}
+                      >
                         {item.title}
                       </h3>
                     </div>
@@ -358,10 +429,16 @@ export function SportSelector({ id = "finn-kampsport" }: SportSelectorProps) {
                 </div>
 
                 <div className="p-6 sm:p-7">
-                  <p className="text-xs font-bold uppercase tracking-wider text-primary mb-2">
+                  <p
+                    className="text-xs font-bold uppercase tracking-wider text-primary mb-2"
+                    data-tina-field={item.cmsCard ? tinaField(item.cmsCard, "subtitle") : undefined}
+                  >
                     {item.subtitle}
                   </p>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
+                  <p
+                    className="text-sm text-muted-foreground leading-relaxed"
+                    data-tina-field={item.cmsCard ? tinaField(item.cmsCard, "description") : undefined}
+                  >
                     {item.desc}
                   </p>
                 </div>

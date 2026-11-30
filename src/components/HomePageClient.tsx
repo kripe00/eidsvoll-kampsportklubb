@@ -33,7 +33,11 @@ export function HomePageClient(props: {
         parent={hero}
       />
       <ClubTrustStrip />
-      <SportSelector id="finn-kampsport" />
+      <SportSelector
+        id="finn-kampsport"
+        disciplineCards={hero.disciplineCards}
+        tinaParent={hero}
+      />
       <News newsItems={rawEdges} />
       <div data-tina-field={tinaField(hero, 'instagramImages')}>
         <InstagramFeed 
